@@ -2,6 +2,8 @@
 
 אתר סטטי בעברית ללוח אירועים של הכיתה. האתר יכול לפעול במצב דמו או להתחבר ל-Firebase.
 
+כתובת האתר: https://class-events-calendar.web.app
+
 ## הרצה מקומית במצב דמו
 מודולים של JavaScript דורשים שרת מקומי. אין לעשות לחיצה כפולה על קובץ ה-HTML.
 
@@ -37,18 +39,19 @@ py -m http.server 8000
 - כללי המארחת, הנוכחות וההרשמות נשארו עם אימות בסיסי ומוגבלים למשתמש המחובר אנונימית.
 
 ## 4. Firebase Authorized domain
-ב-Authentication → Settings → Authorized domains הוסיפו את דומיין GitHub Pages, למשל `YOUR-USERNAME.github.io`.
+ב-Authentication → Settings → Authorized domains הוסיפו את הדומיין `class-events-calendar.web.app`.
 
-## 5. פרסום ב-GitHub Pages
-1. צרו מאגר GitHub חדש והעלו את התיקייה לשורש המאגר.
-2. פתחו Settings → Pages.
-3. בחרו Branch בשם `main` וב-Folder בחרו `/ (root)`.
-4. שמרו והמתינו לדיפלוי.
+## 5. פרסום ל-Firebase Hosting
+לאחר התקנת Firebase CLI והתחברות לחשבון, פרסמו את האתר עם:
 
-קישור האתר בדרך כלל יהיה:
+```powershell
+firebase deploy --only hosting --project class-calendar-3a482
+```
+
+כתובת האתר:
 
 ```text
-https://YOUR-USERNAME.github.io/REPOSITORY-NAME/
+https://class-events-calendar.web.app
 ```
 
 ## עריכה ושחזור
@@ -64,7 +67,7 @@ https://YOUR-USERNAME.github.io/REPOSITORY-NAME/
 בדף האירוע יש כפתור העתקת קישור, כפתור WhatsApp וחיסכון לקובץ `.ics` להוספת האירוע ליומן.
 
 ## תמונות
-תמונות jpg/png/webp נדחסות בדפדפן לרוחב מקסימלי של 1000px, לקובץ JPEG באיכות 0.7 ועד גודל דחוס של כ-700KB.
+תמונות jpg/png/webp נדחסות בדפדפן לרוחב מקסימלי של 1000px, לקובץ JPEG באיכות 0.7 ועד גודל דחוס של עד 700KB.
 
 ## Firebase ומצב דמו
 במצב דמו כל ההרשמות והנתונים נשמרים רק בדפדפן. במצב Firebase הקוד משתמש ב-Anonymous Authentication וב-Firestore. חשוב לבדוק את האתר מול פרויקט Firebase אמיתי לפני פרסום בכיתה.

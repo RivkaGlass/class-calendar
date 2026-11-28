@@ -48,7 +48,8 @@ service cloud.firestore {
 
       match /attendees/{uid} {
         allow read: if signedIn();
-        allow create, delete: if signedIn() && uid == request.auth.uid;
+        allow create: if signedIn() && uid == request.auth.uid;
+        allow delete: if signedIn() && (uid == request.auth.uid || isOwner(eventId));
         allow update: if false;
       }
 
@@ -79,7 +80,7 @@ service cloud.firestore {
             && request.resource.data.firstName.size() > 0
             && request.resource.data.firstName.size() <= 30
             && request.resource.data.createdAt is string;
-          allow delete: if signedIn() && uid == request.auth.uid;
+          allow delete: if signedIn() && (uid == request.auth.uid || isOwner(eventId));
           allow update: if false;
         }
       }

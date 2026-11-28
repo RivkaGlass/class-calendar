@@ -1,0 +1,16 @@
+﻿{
+  "hosting": {
+    "site": "class-events-calendar",
+    "public": ".",
+    "cleanUrls": true,
+    "trailingSlash": false,
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**",
+      "README.md",
+      "firestore.rules"
+    ]
+  }
+}
+
