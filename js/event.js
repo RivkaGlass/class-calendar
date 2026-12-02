@@ -9,6 +9,8 @@ let event,isHost=false,attending=false,tasks=[];
 
 async function load(){try{if(!id){box.textContent='חסר מזהה אירוע';return}event=await db.getEvent(id);if(!event){box.textContent='האירוע לא נמצא';return}isHost=event.ownerUid===db.uid;attending=await db.isAttending(id);await render()}catch(error){console.error(error);box.textContent='לא הצלחנו לטעון את האירוע. נסי לרענן את הדף.'}}
 
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') load(); });
+
 async function render(){
   box.replaceChildren();document.querySelector('#page-title').textContent=event.title;
   const card=el('article','event-card');card.append(el('h2','',event.title));card.append(el('p','event-meta',`${event.date}${event.time?' • '+event.time:''}${event.location?' • '+event.location:''}`));

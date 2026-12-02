@@ -12,6 +12,7 @@ const hebrewDate = d => new Intl.DateTimeFormat('he-u-ca-hebrew',{day:'numeric',
 function el(tag, cls, text){ const n=document.createElement(tag); if(cls)n.className=cls; if(text!=null)n.textContent=text; return n; }
 
 async function load(){try{ events=await db.getEvents(); render(); }catch(error){console.error(error);calendar.textContent='לא הצלחנו לטעון את האירועים. נסי לרענן את הדף.'}}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') load(); });
 
 function eventAt(s){ return events.filter(e=>e.date===s); }
 function nav(title, prev, next, today){
