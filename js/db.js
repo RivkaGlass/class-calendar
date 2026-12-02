@@ -259,12 +259,12 @@ export async function toggleClaim(id, taskId, firstName) {
   const fs = firebase;
   const taskRef = fs.doc(fs.db, 'events', id, 'tasks', taskId);
   const claimRef = fs.doc(fs.db, 'events', id, 'tasks', taskId, 'claims', uid);
+  const claimsSnap = await fs.getDocs(fs.collection(fs.db, 'events', id, 'tasks', taskId, 'claims'));
   await fs.runTransaction(fs.db, async transaction => {
     const [taskSnap, claimSnap] = await Promise.all([transaction.get(taskRef), transaction.get(claimRef)]);
     if (!taskSnap.exists()) throw new Error('הפריט לא נמצא');
     if (claimSnap.exists()) { transaction.delete(claimRef); return; }
     if (!firstName || firstName.trim().length > 30) throw new Error('נא לכתוב שם תקין');
-    const claimsSnap = await transaction.get(fs.collection(fs.db, 'events', id, 'tasks', taskId, 'claims'));
     if (!taskSnap.data().allowMultiple && claimsSnap.size > 0) throw new Error('כבר יש הירשמות לפריט הזה');
     if (claimsSnap.size >= (taskSnap.data().quantity || 1)) throw new Error('הכמות מלאה');
     transaction.set(claimRef, { firstName: firstName.trim(), createdAt: nowIso() });
